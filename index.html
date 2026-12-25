@@ -38,7 +38,7 @@ function go(n){if(n<0||n>=V.length)return;i=n;show(false);draw();$('main').scrol
 function jump(n){hist.push(i);go(n)}
 function load(d){V=d;i=Math.max(0,Math.min(i,V.length-1));const L=[];let last,ch,box;
  V.forEach((v,n)=>{if(v.book!==last){last=v.book;const h=document.createElement('h1');h.textContent=last;L.push(h)}
- const c=v.book+v.ref.split('.')[0];if(c!==ch){ch=c;box=document.createElement('details');const s=document.createElement('summary');s.textContent=v.book=='Bhagavad Gita'?'Chapter '+v.ref.split('.')[0]:'Verses '+v.ref.split('.')[0];box.append(s);L.push(box)}
+ const c=v.book=='Pranam Mantras'?v.book:v.book+v.ref.split('.')[0];if(c!==ch){ch=c;box=document.createElement('details');const s=document.createElement('summary');s.textContent=v.book=='Pranam Mantras'?'All mantras':v.book=='Bhagavad Gita'?'Chapter '+v.ref.split('.')[0]:'Verses '+v.ref.split('.')[0];box.append(s);L.push(box)}
  const b=document.createElement('button');b.textContent=v.ref;b.onclick=()=>jump(n);box.append(b)});
  $('list').replaceChildren(...L);draw()}
 const db=new Promise((ok,no)=>{const q=indexedDB.open('gita',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
@@ -62,6 +62,7 @@ $('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text()
  i=0;hist=[];load(all);show(false);
  await io('readwrite',s=>s.put(all,'book')).catch(()=>alert('Loaded, but could not save on this phone'))}
  catch{alert('This file is not in the right format')}e.target.value=''};
-io('readonly',s=>s.get('book')).catch(()=>null).then(b=>valid(b)?load(b):fetch('verses.json').then(r=>r.json()).then(load));
+Promise.all([io('readonly',s=>s.get('book')).catch(()=>null),fetch('verses.json').then(r=>r.json())]).then(([s,base])=>{
+ s=valid(s)?fill(s).filter(v=>v.book!='Pranam Mantras'):[];const n=new Set(s.map(v=>v.book));load([...s,...base.filter(v=>!n.has(v.book))])});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
