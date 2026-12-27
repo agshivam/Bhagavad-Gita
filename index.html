@@ -93,7 +93,8 @@ function chapters(){const out=[];let book,key,grid;
    d.ontoggle=()=>{if(d.open&&!g.firstChild)g.append(...items.map(([ref,m])=>{const b=el('button',ref);b.onclick=()=>jump(m);return b}))};grid=items;out.push(d)}
   grid.push([v.ref,n])});
  $('list').replaceChildren(...out)}
-function load(d){V=d;IDX=null;i=Math.max(0,Math.min(i,V.length-1));chapters();draw()}
+const HIDDEN=['Srimad Bhagavatam','Caitanya Caritamrta','Pranam Mantras'];
+function load(d){V=d.filter(v=>!HIDDEN.includes(v.book));IDX=null;i=Math.max(0,Math.min(i,V.length-1));chapters();draw()}
 
 const db=new Promise((ok,no)=>{const q=indexedDB.open('gita',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 db.catch(()=>{});
