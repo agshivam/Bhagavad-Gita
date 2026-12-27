@@ -10,8 +10,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font:var(--size)/1.65 -apple-system,system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 header,footer{display:flex;gap:8px;align-items:center;padding:8px 12px;border-color:var(--line);border-style:solid;border-width:0}
-header{border-bottom-width:1px;padding-top:calc(8px + env(safe-area-inset-top))}
-footer{border-top-width:1px;justify-content:space-between;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+header{border-bottom-width:1px}
+footer{border-top-width:1px;display:grid;grid-template-columns:repeat(3,1fr)}
+/* phone notch space only for the installed app; browser toolbars already cover it */
+@media (display-mode:standalone){header{padding-top:calc(8px + env(safe-area-inset-top))}footer{padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
 button,label{font:600 16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--ac);border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none}
 input[type=search]{flex:1;min-width:0;height:44px;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 main{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
