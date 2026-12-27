@@ -31,7 +31,7 @@ small{display:block;color:var(--mu);font-size:.72em;margin-top:18px;text-align:c
 <header><button id="back" aria-label="Back">‹</button><input id="q" type="search" placeholder="Search word or 2.47" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="gear" aria-label="Settings">⚙</button></header>
 <div id="set" hidden><button id="lang"></button><button id="minus">A−</button><button id="plus">A+</button><button id="theme">Light / Dark</button><button id="rev"></button><label>Import book<input type="file" id="file" accept=".json" hidden></label></div>
 <main id="main">
-<div id="read"><h1 id="ref"></h1><p class="sa" id="sa" lang="sa"></p><p class="tl" id="tl"></p><p class="card" id="tr"></p><details id="wd"><summary id="ws"></summary><p id="wm"></p></details><details id="pd"><summary id="ps"></summary><p id="pu"></p></details><small id="note"></small><small id="credit">Bhagavad-gītā As It Is by His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda. © The Bhaktivedanta Book Trust. Used with permission.</small></div>
+<div id="read"><h1 id="ref"></h1><p class="sa" id="sa" lang="sa"></p><p class="tl" id="tl"></p><details id="wd" open><summary id="ws"></summary><p id="wm"></p></details><p class="card" id="tr"></p><details id="pd"><summary id="ps"></summary><p id="pu"></p></details><small id="note"></small><small id="credit">Bhagavad-gītā As It Is by His Divine Grace A.C. Bhaktivedanta Swami Prabhupāda. © The Bhaktivedanta Book Trust. Used with permission.</small></div>
 <div id="list" hidden></div><div id="found" hidden></div>
 </main>
 <footer><button id="prev">← Prev</button><button id="menu">Chapters</button><button id="next">Next →</button></footer>
@@ -40,7 +40,7 @@ const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-let V=[],IDX=null,i=get('i',0),lang=get('lang','en'),size=get('size',19),dark=get('dark',false),rev=get('rev',false),view='read',hist=[],offline='',terms=[],seen;
+let V=[],IDX=null,i=get('i',0),lang=get('lang','en'),size=get('size',19),dark=get('dark',false),rev=get('rev2',true),view='read',hist=[],offline='',terms=[],seen;
 
 /* search: ignores diacritics, hyphens and common spellings (krishna = kṛṣṇa) */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u200c\u200d'’\-।॥]/g,'').toLowerCase().replace(/chh/g,'c').replace(/ch/g,'c').replace(/sh/g,'s').replace(/ri/g,'r').replace(/\s+/g,' ');
@@ -112,7 +112,7 @@ $('lang').onclick=()=>{lang=lang=='en'?'hi':'en';set('lang',lang);draw()};
 const zoom=d=>{size=Math.max(14,Math.min(34,size+d));set('size',size);draw()};
 $('plus').onclick=()=>zoom(2);$('minus').onclick=()=>zoom(-2);
 $('theme').onclick=()=>{dark=!dark;set('dark',dark);draw()};
-$('rev').onclick=()=>{rev=!rev;set('rev',rev);draw()};
+$('rev').onclick=()=>{rev=!rev;set('rev2',rev);draw()};
 let start=null;const m=$('main');
 m.ontouchstart=e=>{start=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null};
 m.ontouchend=e=>{if(!start||view!='read'||(window.visualViewport?.scale??1)>1.01)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];
